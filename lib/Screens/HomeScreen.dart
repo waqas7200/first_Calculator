@@ -185,14 +185,35 @@ class _HomescreenState extends State<Homescreen> {
     }
     userInput=userInput+text;
   }
-  String calculate(){
-    try{
-      var exp=Parser().parse(userInput);
-      var evalution=exp.evaluate(EvaluationType.REAL, ContextModel());
-      return evalution.toString();
-    }
-    catch(e){
+  String calculate() {
+    try {
+      var exp = Parser().parse(userInput);
+      var evaluation = exp.evaluate(EvaluationType.REAL, ContextModel());
+
+      // 1. Pehle check karein ke kya result ek mukammal number (Integer) hai
+      // Agar 5.0 hai to sirf 5 dikhaye
+      if (evaluation % 1 == 0) {
+        return evaluation.toInt().toString();
+      }
+
+      // 2. Agar decimal mein hai, to toStringAsFixed(2) use karein
+      // Isse 3.3333333 ban jayega 3.33
+      String finalResult = evaluation.toStringAsFixed(2);
+
+      return finalResult;
+    } catch (e) {
       return "Error";
     }
   }
+
+  // String calculate(){
+  //   try{
+  //     var exp=Parser().parse(userInput);
+  //     var evalution=exp.evaluate(EvaluationType.REAL, ContextModel());
+  //     return evalution.toString();
+  //   }
+  //   catch(e){
+  //     return "Error";
+  //   }
+  // }
 }
